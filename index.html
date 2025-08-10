@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIX CITY Billing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>NIX CITY Cosmetics Billing</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Billing</a>
+      <a href="#">Inventory</a>
+      <a href="#">Reports</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="billing">
+      <h2>Billing Interface</h2>
+      <form>
+        <label for="product">Select Product:</label>
+        <select id="product">
+          <option value="">--Choose--</option>
+          <option value="labjanise" data-price="13000">Labjanise B.S - UGX 13,000</option>
+          <option value="clairet" data-price="13000">Clairet Net - UGX 13,000</option>
+          <option value="hyprogel" data-price="13000">Hyprogel - UGX 13,000</option>
+          <option value="secretdame" data-price="13000">Secret Dame - UGX 13,000</option>
+          <option value="carotone" data-price="14000">Carotone BLS - UGX 14,000</option>
+          <option value="maxilight" data-price="15000">Maxi Light BLS - UGX 15,000</option>
+          <option value="pimentlight" data-price="15000">Piment Light - UGX 15,000</option>
+          <option value="purewhitebls" data-price="13000">Pure White BLS - UGX 13,000</option>
+          <option value="purewhitesls" data-price="10000">Pure White SLS - UGX 10,000</option>
+          <option value="lightupbls" data-price="12000">Light Up BLS - UGX 12,000</option>
+          <option value="whitesecretbls" data-price="15000">White Secret BLS - UGX 15,000</option>
+          <option value="perfectglowbls" data-price="15000">Perfect Glow BLS - UGX 15,000</option>
+          <option value="whitesecretsls" data-price="8000">White Secret SLS - UGX 8,000</option>
+          <option value="perfectglowsls" data-price="8000">Perfect Glow SLS - UGX 8,000</option>
+          <option value="intensefair" data-price="8000">Intense Fair SLS - UGX 8,000</option>
+          <option value="bbclearbls" data-price="25000">B.B Clear BLS - UGX 25,000</option>
+          <option value="bbclearsls" data-price="13000">B.B Clear SLS - UGX 13,000</option>
+          <option value="naturesecretcarrot" data-price="22000">Nature Secret Carrot - UGX 22,000</option>
+          <option value="naturesecretagan" data-price="22000">Nature Secret Agan - UGX 22,000</option>
+          <option value="lemonclearbls" data-price="20000">Lemon Clear BLS - UGX 20,000</option>
+          <option value="lemonclearsls" data-price="7000">Lemon Clear SLS - UGX 7,000</option>
+          <option value="nessasls" data-price="5000">Nessa SLS - UGX 5,000</option>
+          <option value="zekusokatop" data-price="20000">Zekusoka Top BLS - UGX 20,000</option>
+          <option value="7days" data-price="8000">7 Days - UGX 8,000</option>
+          <option value="medixcream" data-price="35000">Medix Cream - UGX 35,000</option>
+          <option value="veetcream" data-price="35000">Veet Cream - UGX 35,000</option>
+          <!-- Add more products as needed -->
+        </select>
+
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" min="1" />
+
+        <button type="button">Add to Bill</button>
+      </form>
+
+      <div class="bill-summary">
+        <h3>Bill Summary</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Items will appear here -->
+          </tbody>
+        </table>
+        <p><strong>UGX 0</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 NIX CITY Cosmetics</p>
+  </footer>
+
+  <script>
+    const productSelect = document.getElementById("product");
+    const quantityInput = document.getElementById("quantity");
+    const billTableBody = document.querySelector(".bill-summary tbody");
+    const grandTotalDisplay = document.querySelector(".bill-summary p strong");
+    let grandTotal = 0;
+
+    document.querySelector("button").addEventListener("click", () => {
+      const selectedOption = productSelect.options[productSelect.selectedIndex];
+      const productName = selectedOption.text;
+      const price = parseInt(selectedOption.getAttribute("data-price"));
+      const quantity = parseInt(quantityInput.value);
+
+      if (!productName || isNaN(price) || isNaN(quantity) || quantity < 1) {
+        alert("Please select a product and enter a valid quantity.");
+        return;
+      }
+
+      const total = price * quantity;
+      grandTotal += total;
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${productName}</td>
+        <td>${quantity}</td>
+        <td>UGX ${price.toLocaleString()}</td>
+        <td>UGX ${total.toLocaleString()}</td>
+      `;
+      billTableBody.appendChild(row);
+
+      grandTotalDisplay.textContent = `UGX ${grandTotal.toLocaleString()}`;
+
+      productSelect.selectedIndex = 0;
+      quantityInput.value = "";
+    });
+  </script>
+</body>
+</html>
